@@ -327,7 +327,7 @@ function renderMap(){if(MK!==K()){statics();MK=K();VB=null}const c=compute(),t=n
  renderNext(c);const pl=new Set(plan()),nx=ids[0]?.r;let rs=R().filter(r=>r.xy&&(!S.hideNo||r.p>1||pl.has(r.id)));
  const ord=new Map(ids.map((o,i)=>[o.r,i]));const rank=r=>r===nx?-1:ord.has(r)?ord.get(r):50+(5-r.p)*20;rs.sort((a,b)=>rank(a)-rank(b));
  PINS=[];const F=document.createDocumentFragment(),mk=(xy,cl)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class',cl);F.prepend(g);return{g,xy}};
- for(const r of rs){const d=doneAny(r.id),x=!!r.x,q=pred(r,Math.max(t,oM())),o=pinH(r,q,{done:d,dn:x||down(r),next:r===nx});const p=mk(r.xy,'pin');p.id=r.id;Object.assign(p,o);p.force=r===nx;p.min=S.only&&!ord.has(r)?2:d||x?1:0;if(S.only&&!ord.has(r)&&!d)p.g.setAttribute('opacity','.75');PINS.push(p)}
+ for(const r of rs){const d=doneAny(r.id),x=!!r.x,q=pred(r,Math.max(t,oM())),o=pinH(r,q,{done:d,dn:x||down(r),next:r===nx});const p=mk(r.xy,'pin');p.id=r.id;Object.assign(p,o);p.force=r===nx;p.min=S.only&&pl.size&&!ord.has(r)?2:d||x?1:0;if(S.only&&pl.size&&!ord.has(r)&&!d)p.g.setAttribute('opacity','.75');PINS.push(p)}
  const e=mk(P().ent,'gate');e.force=1;e.min=0;e.w=74;e.h=[`<path d="M-4 -5h8l-4 5z" fill="#ece7dc"/><rect x="-37" y="-25" width="74" height="20" fill="#ece7dc" stroke="#1b1f21"/><text y="-11" font-size="12" font-weight="600" letter-spacing=".8" fill="#1b1f21">ENTRADA</text>`];PINS.splice(1,0,e);F.append(e.g);
  const me=mk(curPos(),'me');me.force=1;me.w=0;me.min=0;me.h=['<rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#2f6fae" stroke="#fff" stroke-width="2"/>'];PINS.push(me);F.append(me.g);
  $('#mp').replaceChildren(F);if(!VB)fit();view(true);
