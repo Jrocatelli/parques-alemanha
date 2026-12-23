@@ -1,0 +1,43 @@
+Big Loop|5||Bucht der Piraten|Montanha-russa clássica com loopings. Altura mín. 120 cm.|BIG LOOP|=|coaster
+Bobbahn|5||Transsilvanien|Montanha-russa em calha, estilo bobsled. Altura mín. 120 cm (6+).|BOBBAHN|=|coaster
+Colossos - Kampf der Giganten|5|1,75|Land der Vergessenen|Montanha-russa de madeira, a mais alta e rápida da Europa nesse tipo (60 m, 110 km/h). Altura mín. 140 cm (10+).|COLOSSOS - KAMPF DER GIGANTEN|Colossos-Kampf der Giganten|coaster
+Dämonen Gruft|5||Transsilvanien|Novidade de 2024, atração de emoção em Transsilvanien. Altura mínima não informada no site oficial.|DÄMONEN GRUFT|=|dark
+Desert Race|5||Land der Vergessenen|Montanha-russa com lançamento: de 0 a 100 km/h em 2,4 s e 4,7 G. Altura mín. 140 cm.|DESERT RACE|=|coaster
+Flug der Dämonen|5||Transsilvanien|Primeiro wing coaster da Alemanha: nada acima nem abaixo de você, sete obstáculos e 4 G. Altura mín. 140 cm (10+).|FLUG DER DÄMONEN|=|coaster
+Ghostbusters 5D|5||Exploria|Passeio interativo de caça-fantasmas com efeitos 5D. Altura 120 a 195 cm (6+).|GHOSTBUSTERS 5D|=|dark
+Scream|5||Transsilvanien|Torre de queda livre de 71 m. Altura mín. 130 cm (10+).|SCREAM|=|drop
+Toxic Garden|5||Transsilvanien|Atração de emoção em Transsilvanien. Altura mínima não informada no site oficial.|TOXIC GARDEN|=|coaster
+Drachengrotte|4||Como Treinar o Seu Dragão|Passeio pela gruta dos dragões. Sem altura mínima.|DRACHENGROTTE|=|water
+Grottenblitz|4||Exploria|Passeio agitado, bom para quem quer algo mais animado sem ser radical. Sem altura mínima (a partir de 4 anos).|GROTTENBLITZ|=|coaster
+Heide Park Express|4||Eingangsbereich|Trenzinho que faz um circuito pelo parque (transporte). Sem altura mínima.|HEIDE PARK EXPRESS|=|train
+Hicks Himmelsstürmer|4||Como Treinar o Seu Dragão|Brinquedo de balanço. Altura mín. 120 cm (6+).|HICKS HIMMELSTÜRMER|=|flat
+Krake|4||Bucht der Piraten|Primeiro dive coaster da Alemanha, com queda sobre o lago do parque. Altura mín. 140 cm (10+).|KRAKE|=|coaster
+Mission Meeresgrund|4|12|Bucht der Piraten|Labirinto indoor com atores num navio pirata afundado. A partir de 6 anos. Abre só em dias selecionados.||=|walk
+Monorail|4||Exploria|Monotrilho com vista geral do parque (transporte). Sem altura mínima.|MONORAIL|Monorail-Station|train
+Panoramabahn|4||Bucht der Piraten|Trenzinho panorâmico com vista do parque (transporte). Sem altura mínima.|PANORAMABAHN|=|train
+Bounty|3||Bucht der Piraten|Balanço pirata gigante. Sem altura mínima (a partir de 4 anos).|BOUNTY|=|flat
+Floßfahrt|3||Bucht der Piraten|Passeio de balsa. Sem altura mínima.|FLOßFAHRT|=|water
+Indy-Blitz|3||Exploria|Atração familiar rápida. Altura mín. 100 cm (4+).|INDY-BLITZ|=|coaster
+Käpt'ns Törn|3||Bucht der Piraten|Passeio de barco. Sem altura mínima.|KÄPT'NS TÖRN|Käptn's Törn|water
+La Ola|3||Land der Vergessenen|Passeio aéreo pelo vale maia. Altura mín. 100 cm (4+).|LA OLA|=|flat
+Mountain-Rafting|3||Exploria|Rafting em corredeiras. Altura de 110 a 195 cm.|MOUNTAIN-RAFTING|=|water
+Peppas Haus|3||Peppa Pig Land|Casa da Peppa para explorar. Sem altura mínima.|PEPPAS HOUSE|=|walk
+Wildwasserbahn|3||Exploria|Descida de bote em corredeiras, vai se molhar. Sem altura mínima (a partir de 4 anos).|WILDWASSERBAHN|=|water
+Breakdance|2||Land der Vergessenen|Brinquedo giratório. Altura mín. 120 cm (6+).|BREAKDANCE|=|flat
+Dampfkarussell|2||Exploria|Carrossel a vapor. Sem altura mínima.|DAMPFKARUSSELL||flat
+Grobians Wolkenspringer Flugschule|2||Como Treinar o Seu Dragão|Brinquedo voador infantil. Sem altura mínima.|GROBIANS WOLKENSPRINGER|Grobians Wolkenspringer|kids
+Magic|2||Land der Vergessenen|Brinquedo de aventura. Altura mín. 120 cm (6+).|MAGIC|=|flat
+Nostalgiekarussell|2||Eingangsbereich|Carrossel nostálgico na entrada. Sem altura mínima.|NOSTALGIEKARUSSELL|=|flat
+Raffnuss & Taffnuss Wasserflieger|2||Como Treinar o Seu Dragão|Voo sobre o mar no universo de Como Treinar o Seu Dragão. Altura mín. 95 cm (3+).|RAFFNUSS & TAFFNUSS WASSERFLIEGER|=|flat
+Screamie|2||Transsilvanien|Versão menor da Scream, o 'irmãozinho'. Altura mín. 100 cm (3+).|SCREAMIE|=|drop
+Smilie, it's magic (show)|2||Parque (ver app)|Show de mágica leve para toda a família. Horários no app.|||show
+The Movie Maker (show)|2||Parque (ver app)|Show da programação 2026; o site oficial não traz descrição. Horários no app.|||show
+Time (show)|2||Parque (ver app)|Viagem artística através do tempo, show do elenco do parque. Horários no app.|||show
+ToPiLauLa-Schlacht|2||Bucht der Piraten|Batalha interativa com água. Sem altura mínima.|TOPILAULA-SCHLACHT|=|water
+Western-Riesenrad|2||Exploria|Roda-gigante western. Sem altura mínima (a partir de 4 anos).|WESTERN-RIESENRAD||flat
+Aye Aye Käpt'n! (show)|1|30|Bucht der Piraten|Show interativo infantil (3 a 8 anos) no palco pirata: as crianças ganham um diploma de pirata. Novo em 2026; pode ser cancelado por mau tempo.||~Piratenarena|show
+George's Dino Adventure|1||Peppa Pig Land|Exploração de dinossauros do universo Peppa Pig. Altura mín. 86 cm (2+).|GEORGE'S DINO ADVENTURE|Schorschs Dino-Abenteuer|kids
+Opa Pigs Zugfahrt|1||Peppa Pig Land|Passeio de trem no universo Peppa Pig. Sem altura mínima.|OPA PIGS ZUGFAHRT|=|kids
+Peppas Ballonfahrt|1||Peppa Pig Land|Passeio de balão da Peppa. Sem altura mínima.|PEPPAS BALLONFAHRT|=|kids
+Peppas Bootsfahrt|1||Peppa Pig Land|Passeio de barco com o Vovô Coelho. Sem altura mínima.|PEPPAS BOOTSFAHRT|=|kids
+Wüstenflitzer|1||Land der Vergessenen|Passeio de carrinhos. Altura mínima não informada no site oficial.||=|kids

@@ -1,0 +1,89 @@
+GRAND PRIX EDventure|5|8|Luxemburgo|Aventura interativa para famílias inspirada no filme GRAND PRIX OF EUROPE.|=|Ed & Edda - Grand Prix EDventure|dark
+Euro-Tower|5|3|França|Torre de observação que proporciona uma vista panorâmica de 360 graus do parque.|=|=|tower
+Voltron Nevera powered by Rimac|5|3|Croácia|Montanha-russa de múltiplos lançamentos, sete inversões e aceleração de até 100 km/h.|=|Voltron Nevera|coaster
+Josefina’s Magical Imperial Journey|5|8|Áustria|Passeio de barco pelos jardins do palácio da Imperatriz Josefina.|Josefina's Magical Imperial Journey|Josefinas kaiserliche Zauberreise|dark
+Castello dei Medici|5|4|Itália|Castelo medieval com ambientação sombria e efeitos de susto.|=|=|dark
+WODAN - Timburcoaster|5|2,5|Islândia|Montanha-russa de madeira com 40 m de altura e velocidade máxima de 100 km/h.|=|=|coaster
+ARTHUR|5|4,5|Reino dos Minimoys|Percurso temático indoor e outdoor pelo universo de Arthur e dos Minimoys, com trechos de passeio e movimento suspenso.|=|Arthur|coaster
+Eurosat - CanCan Coaster|5|3|França|Montanha-russa indoor ambientada em uma noite parisiense, com temática do Moulin Rouge e do CanCan.|=|=|coaster
+blue fire Megacoaster|5|2,33|Islândia|Montanha-russa lançada de 0 a 100 km/h em 2,5 segundos, com inversões e percurso entre rochas e túneis.|=|=|coaster
+Swiss Bob Run|5|2|Suíça|Descida em carrinhos de bobsled por uma pista sinuosa de montanha.|=|Schweizer Bobbahn|coaster
+Matterhorn-Blitz|5|2,5|Suíça|Montanha-russa com curvas fechadas e descidas abruptas inspiradas em uma paisagem alpina.|=|=|coaster
+Silver Star|5|3|França|Montanha-russa de grande altura e velocidade, com momentos de airtime.|=|=|coaster
+Euro-Mir|5|4|Rússia|Montanha-russa com grandes torres e carrinhos que giram durante o percurso.|=|=|coaster
+Pegasus|5|2,5|Grécia|Montanha-russa familiar com tema de voo em um cavalo alado.|=|=|coaster
+Water rollercoaster Poseidon|5|5,83|Grécia|Montanha-russa aquática com percurso por cenários da mitologia grega e quedas na água.|=|Wasserachterbahn Poseidon|water
+Pirates in Batavia|5|8|Holanda|Passeio de barco indoor pela cidade portuária de Batávia, com mais de 100 figuras e cenários detalhados.|=|Piraten in Batavia|dark
+Cassandra's Curse|5|3,5|Grécia|Simulador de desorientação que brinca com a percepção de direção e equilíbrio dos passageiros.||Fluch der Kassandra|dark
+EP Express station 'Greece' - 'Hotels' - 'Spain' - 'Alexanderplatz'|5||Grécia|Estação do trem elevado EP Express, que conecta diferentes pontos do parque.|||train
+New Monaco at Europa-Park – Riviera glamour up close|5||Monaco / área de exposição|Exposição sobre o glamour da Riviera e o universo de Mônaco e do automobilismo.||~Monaco Grand-Prix Hall|walk
+Monorail Iceland|5||Islândia|Monotrilho elevado para observar o parque a partir da área da Islândia.|||train
+Monorail Luxembourg|5||Luxemburgo|Monotrilho que oferece um percurso panorâmico pelo parque.|||train
+Panorama Train Paddington Station - Germany - Russia - Spain|5||Inglaterra|Estação do trem panorâmico; o percurso conecta áreas do parque.|||train
+Snorri Touren|4|4|Escandinávia|Passeio indoor pelo universo de Snorri e pelo mundo aquático de Rulantica.|=|=|dark
+Vienna Wave Swing - 'Glückspilz'|4|2|Áustria|Carrossel de cadeiras suspensas que gira em altura.|=|Wiener Wellenflieger - Glückspilz|flat
+Voletarium|4|4,75|Alemanha|Experiência de voo sobre paisagens e cidades europeias em um teatro de simulação.|=|=|vr
+Atlantis Adventure|4|4|Grécia|Missão submarina interativa em que os visitantes exploram a cidade de Atlântida.|=|Abenteuer Atlantis|dark
+Alpine Express 'Enzian'|4|2,5|Áustria|Montanha-russa familiar que percorre uma paisagem alpina.|=|Alpenexpress Enzian|coaster
+Volo da Vinci|4|5|Itália|Máquinas voadoras inspiradas em Leonardo da Vinci, impulsionadas pela força dos próprios visitantes.|=|=|flat
+Madame Freudenreich Curiosités|4|4|França|Passeio temático pela casa e pelo jardim de uma avó fascinada por dinossauros.|=|=|dark
+Feria Swing|4|2|Espanha|Atração giratória em altura, com sensação de força centrífuga.||=|flat
+Piccolo Mondo|4|3|Itália|Passeio de gôndola por cenários e referências da Itália.||=|dark
+Puppet Boat Ride|4|3|Alemanha|Passeio de gôndola/ barco em um cenário familiar.||Marionetten-Bootsfahrt|water
+Silverstone Race Track|4|4|Inglaterra|Pista de corrida em que os visitantes conduzem pequenos veículos.||Silverstone-Piste|flat
+Sleigh Ride Snowflake|4|3|Rússia|Passeio por cenários de contos de fadas russos, com temática de trenó e neve.||Schlittenfahrt Schneeflöckchen|dark
+Arena of Football - Be Part of It!|3||Inglaterra|Espaço esportivo indoor dedicado ao futebol e à interação dos visitantes.|=|=|walk
+Vindjammer|3|2|Escandinávia|Grande barco viking que balança em arcos amplos.|=|=|flat
+Jim Button – Journey through Morrowland|3|3|Alemanha|Viagem temática pelo mundo de Morrowland, inspirado nas aventuras de Jim Button.|=|Jim Knopf – Reise durch Lummerland|dark
+Old Mac Donald's Tractor Fun|3|2|Irlanda|Passeio em pequenos tratores por um cenário rural.|=|=|kids
+Whale Adventures - Northern Lights|3|4|Islândia|Passeio interativo com barcos e alvos aquáticos, com temática de baleias e aurora boreal.|=|=|water
+Elf Ride|3|5,25|Alemanha|Passeio de barco por um cenário encantado no reino dos elfos.||Elfenfahrt|water
+Exhibition 'Croatian Inspiration'|3||Croácia|Exposição familiar interativa dedicada à inspiração e à cultura croata.|||walk
+Fairy Tale Gallery|3||Floresta dos Contos dos Irmãos Grimm|Galeria interativa e multimídia com histórias e personagens dos contos de fadas.|||walk
+Hansel and Gretel|3||Floresta dos Contos dos Irmãos Grimm|Cenário e narrativa do conto João e Maria, na floresta temática dos irmãos Grimm.||Hänsel und Gretel|walk
+Jungfrau Glacier Flight|3|1,5|Suíça|Atração voadora que simula um passeio pelos glaciares suíços da região de Jungfrau.||Jungfrau-Gletscher-Flieger|flat
+Nikola Teslas Teorija Elektra|3|8|Croácia|Experiência ambientada no universo de Nikola Tesla e da eletricidade.|||walk
+Rapunzel Interactiv musical challenge|3|3|Floresta dos Contos dos Irmãos Grimm|Desafio musical interativo inspirado na história de Rapunzel.||Rapunzel|walk
+Sleeping Beauty Castle|3||Floresta dos Contos dos Irmãos Grimm|Castelo cenográfico da Bela Adormecida, integrado à floresta de contos de fadas.||Dornröschenschloss|walk
+The Frog King|3||Floresta dos Contos dos Irmãos Grimm|Apresentação cenográfica do conto do Sapo-Rei, dos irmãos Grimm.||Froschkönig|walk
+The Golden Goose|3||Floresta dos Contos dos Irmãos Grimm|Cenário e narrativa do conto do Ganso de Ouro.||Die goldene Gans|walk
+The Valiant Little Tailor|3||Floresta dos Contos dos Irmãos Grimm|Cenário e narrativa do conto do Alfaiate Valente.||Das tapfere Schneiderlein|walk
+The Wishing Table|3||Floresta dos Contos dos Irmãos Grimm|Cenário e narrativa do conto da Mesa dos Desejos.|||walk
+Treasure chamber|3||Alemanha|Espaço expositivo dedicado à história e às lembranças do Europa-Park.||Schatzkammer|walk
+Vintage Cars|3|3|Alemanha|Passeio tranquilo em carros clássicos por um percurso temático.||Oldtimer-Fahrt|flat
+Yomi Adventure Trail|3||Áustria|Trilha circular com pontes suspensas, escaladas e escorregadores, com estruturas de até 12 m de altura.|||walk
+YULLBE GO in the blue fire Dome|3|8|Islândia|Experiência de realidade virtual com headset, localizada no blue fire Dome.||blue fire Dome|vr
+Ba-a-a Express|2|1,5|Irlanda|Pequena montanha-russa familiar com percurso temático pela Ilha Esmeralda.|=|=|coaster
+Dancing Dingie|2|2|Irlanda|Atração familiar em formato de barco que balança e gira.|=|=|flat
+Poppy Towers|2|2|Reino dos Minimoys|Pequenas torres que sobem e descem, com vista para a área dos Minimoys.|=|=|drop
+Kolumbusjolle|2|2|Espanha|Atração de barco que simula uma aventura em alto-mar.|=|=|flat
+Alpenexpress Coastiality|2|5|Áustria|Experiência de realidade virtual associada ao percurso do Alpenexpress; o conteúdo pode variar.||=|vr
+Carnival barn|2||Alemanha|Exposição de máscaras e tradições do carnaval suábio-alemânico, em um celeiro temático.|||walk
+Cinderella|2|3|Floresta dos Contos dos Irmãos Grimm|Cenário e apresentação do conto da Cinderela na área temática dos contos de fadas.||Aschenputtel|walk
+Crazy Taxi|2|1,5|Inglaterra|Pequenos táxis giratórios que fazem movimentos circulares.||=|flat
+Doctor Know It All|2||Floresta dos Contos dos Irmãos Grimm|Personagem interativo que responde às perguntas dos visitantes, quase sempre com uma resposta surpreendente.|||walk
+Emil Hüüsli|2||Suíça|Pequeno museu em uma casa suíça autêntica sobre a vida e a carreira do artista Emil Steinberger.|||walk
+Emils Bühnenwelt|2||Suíça|Exposição que recria o universo de palco e objetos de cena do artista Emil Steinberger.|||walk
+Eurosat Coastiality|2|5|França|Experiência de realidade virtual associada ao universo da Eurosat.||EuroSat Coastiality|vr
+Flying Dutchman|2|2|Holanda|Atração familiar em forma de barco que balança em um mar agitado.||Der Fliegende Holländer|flat
+New James Rizzi meets Rollercoasters|2||Croácia|Exposição com mais de 60 obras do artista James Rizzi na área croata.|||walk
+Liechtenstein Balloon Ride|2|2|Liechtenstein|Balões que sobem e giram suavemente, adequados para famílias.||Liechtensteiner Ballonfahrt|flat
+London Bus|2|2|Inglaterra|Versão temática de um ônibus Routemaster londrino que faz um passeio suspenso.||=|flat
+Mother Hulda|2|2|Floresta dos Contos dos Irmãos Grimm|Cenário baseado no conto da Mãe Hulda, com efeito de neve caindo.||Frau Holle|walk
+Mul-Muls Carousel|2|2|Luxemburgo|Carrossel giratório com figuras fantásticas para o público familiar.||Mül-Müls Karussell|kids
+Sheep Rock|2|2|Irlanda|Atração giratória em barcos ao redor de uma rocha temática irlandesa; pode molhar os visitantes.||=|flat
+Spinning Dragons|2|1,75|Irlanda|Carrossel familiar em que dragões giram e voam em movimentos circulares.||=|flat
+The British Carousel|2|2|Inglaterra|Carrossel tradicional inglês com cavalos, descrito pelo parque como um carrossel histórico de 100 anos.||=|flat
+Tower Tow|2|2|Portugal|Pequena torre para visitantes que querem brincar de capitão de farol.||=|kids
+Adventure Playground|1||Espanha|Área infantil ao ar livre com escorregadores e estruturas para brincar.|||kids
+Ball Pool|1||Holanda|Piscina de bolinhas indoor com mais de 100 mil bolinhas coloridas.||Ballparc|kids
+Casa da Aventura|1||Portugal|Espaço de brincadeiras em três andares, com escalada, escorregadores e áreas de aventura.|||kids
+Koffiekopjes|1|2|Holanda|Xícaras que giram em uma praça temática holandesa.||Koffie Kopjes|kids
+Lada Autodrom|1|3|Rússia|Circuito de direção para pequenos visitantes.||=|kids
+Limerick Castle|1||Irlanda|Castelo de brincadeiras voltado especialmente às crianças.|||kids
+Little Lamb's Land|1||Irlanda|Área de brincadeiras para crianças pequenas.|||kids
+Mini-Scooters|1|2|Holanda|Pequenos carrinhos bate-bate destinados aos visitantes mais jovens.||Kinderscooter|kids
+Paul's Playboat|1||Irlanda|Área de brincadeiras inspirada em um navio naufragado.|||kids
+Red Baron|1|2|Holanda|Pequenos aviões que sobem e giram para os visitantes mais jovens.||Roter Baron|kids
+Root Slides|1|1|Reino dos Minimoys|Escorregadores que descem pelo cenário do Reino dos Minimoys.|||kids
+Würmchen Wies'n Playground|1||Áustria|Playground colorido com pista de bolinhas e estruturas para brincar.|||kids

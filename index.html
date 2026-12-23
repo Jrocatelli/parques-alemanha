@@ -45,12 +45,12 @@ nav button[aria-current=page]{color:var(--ink);border-top-color:var(--acc)}
 <header><button id="menu" aria-label="Abrir lista de parques" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button><h1>AlemanParks</h1></header>
 <main>
 <style>
-#vMap{overflow:hidden;background:#cbc5b7}
+#vMap{overflow:hidden;background:#e4e1d9}
 #map{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
-.gnd{fill:#dcd6c8;stroke:#a69e8d;stroke-width:1.2}.wa{fill:#a5b6b7}.bs{fill:#968e7e}.bt{fill:#c3bba9;stroke:#a79f8e;stroke-width:.5}
-.pc{fill:none;stroke:#bdb5a4;stroke-linejoin:round;stroke-linecap:round}.pw{fill:none;stroke:#f2eee4;stroke-linejoin:round;stroke-linecap:round}
-.tr{fill:#8d9c80}.tk{fill:none;stroke:#54483e;stroke-width:1.3;stroke-linejoin:round}.tm{fill:none;stroke:#7b7466;stroke-width:1;stroke-dasharray:3 2}
-.rt{fill:none;stroke:#2b3236;stroke-linejoin:round;stroke-linecap:butt}.rt.n{stroke:#a4502f}
+.gnd{fill:#efede6;stroke:#d5d1c6;stroke-width:1}.wa{fill:#d3dedf}.bs{fill:#d2cdc1}.bt{fill:#e2ded4;stroke:#d2cdc1;stroke-width:.4}
+.pc{fill:none;stroke:#dedacf;stroke-linejoin:round;stroke-linecap:round}.pw{fill:none;stroke:#fbfaf7;stroke-linejoin:round;stroke-linecap:round}
+.tr{fill:#d3dacb}.tk{fill:none;stroke:#cdc7bc;stroke-width:.9;stroke-linejoin:round}.tm{fill:none;stroke:#d3cec3;stroke-width:.8;stroke-dasharray:3 2}
+.rt{fill:none;stroke:#7d8385;stroke-linejoin:round;stroke-linecap:butt}.rt.n{stroke:#a4502f}
 #map text{font-family:Jost,"Century Gothic",Montserrat,sans-serif;text-anchor:middle}
 .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:stretch;pointer-events:none}
 .top>*{pointer-events:auto;background:var(--bg);padding:0 14px;min-height:46px;display:flex;align-items:center;gap:10px}
@@ -63,7 +63,7 @@ nav button[aria-current=page]{color:var(--ink);border-top-color:var(--acc)}
 .nx .big{font-size:36px;font-weight:300;line-height:1;text-align:right}.nx .big small{font-size:14px;color:var(--mut);display:block;margin-top:2px}
 .nb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line)}
 .nb button{height:48px;font-weight:500;font-size:15px}.nb button+button{border-left:1px solid var(--line)}.nb .p{background:var(--ink);color:var(--bg)}
-.cr{position:absolute;left:8px;font-size:11px;color:#4e483e}
+.cr{position:absolute;left:8px;font-size:11px;color:#6a655a}
 </style>
 <section class="v on" id="vMap" aria-label="Mapa">
  <svg id="map" aria-label="Mapa do parque"><g id="ms"></g><g id="mr"></g><g id="mp"></g></svg>
@@ -311,18 +311,19 @@ function statics(){const m=P().map,ol=dec(m.ol),bd=m.bd.map(dec),wa=m.wa.map(dec
  h+=`<path class="tr" d="${tr}"/>`;
  let sd='',tp='';const H=5;bd.sort((a,b)=>Math.max(...a.map(p=>p[1]))-Math.max(...b.map(p=>p[1]))).forEach(q=>{q.forEach((a,i)=>{const b=q[(i+1)%q.length];sd+=`M${a[0]} ${a[1]}L${b[0]} ${b[1]}V${b[1]-H}L${a[0]} ${a[1]-H}Z`});tp+=D(q.map(p=>[p[0],p[1]-H]))+'Z'});
  h+=`<path class="bs" d="${sd}"/><path class="bt" d="${tp}"/><path class="tm" d="${m.tm.map(x=>D(dec(x))).join('')}"/><path class="tk" d="${tc.map(D).join('')}"/>`;$('#ms').innerHTML=h}
-function fit(){const p=P(),q=p.rides.filter(r=>r.xy&&r.p>1).map(r=>r.xy).concat([p.ent]);const x=q.map(a=>a[0]),y=q.map(a=>a[1]),x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y);const e=$('#map'),W=e.clientWidth||390,H=e.clientHeight||640,top=64,bot=$('#next').offsetHeight+18;const s=Math.max((x1-x0)/(W-104),(y1-y0)/(H-top-bot-20));VB=[(x0+x1)/2-W*s/2,y0-(top+20)*s-((H-top-bot-20)*s-(y1-y0))/2,W*s,H*s];ZF=1/s}
+function fit(){const p=P(),q=p.rides.filter(r=>r.xy&&r.p>1).map(r=>r.xy).concat([p.ent]);const x=q.map(a=>a[0]),y=q.map(a=>a[1]),x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y);const e=$('#map'),W=e.clientWidth||390,H=e.clientHeight||640,top=80,bot=$('#next').offsetHeight+18;const s=Math.max((x1-x0)/(W-104),(y1-y0)/(H-top-bot-20));VB=[(x0+x1)/2-W*s/2,y0-(top+20)*s-((H-top-bot-20)*s-(y1-y0))/2,W*s,H*s];ZF=1/s}
 let PINS=[];
 function view(relayout){const e=$('#map');e.setAttribute('viewBox',VB.map(x=>x.toFixed(2)).join(' '));if(!relayout)return;const z=(e.clientWidth||390)/VB[2],k=1/z;
  const pw=Math.max(2.4*k,3.6);$('.pw')?.setAttribute('stroke-width',pw);$('.pc')?.setAttribute('stroke-width',pw+1.6*k);$$('.rt').forEach(a=>{a.setAttribute('stroke-width',(a.classList.contains('n')?3:1.8)*k);a.setAttribute('stroke-dasharray',a.classList.contains('n')?'none':`${5*k} ${4*k}`)});
  const box=[],hit=(a)=>box.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
- for(const p of PINS){const X=p.xy[0]*z,Y=p.xy[1]*z;let l=2;if(p.force)l=0;else for(l=p.min;l<2;l++){const w=l===0?p.w/2:11;if(!hit([X-w-1,Y-27,X+w+1,Y-3]))break}
-  if(l<2){const w=l===0?p.w/2:11;box.push([X-w,Y-26,X+w,Y-4])}p.l=l;p.g.setAttribute('transform',`translate(${p.xy[0]} ${p.xy[1]}) scale(${k})`);p.g.innerHTML=p.h[l]}}
+ for(const p of PINS){const X=p.xy[0]*z,Y=p.xy[1]*z;let l=2;if(p.force)l=0;else for(l=p.min;l<2;l++){const w=l===0?p.w/2:11;if(!hit([X-w,Y-(l?26:41),X+w,Y-3]))break}
+  if(l<2){const w=l===0?p.w/2:11;box.push([X-w,Y-(l?25:40),X+w,Y-4])}p.l=l;p.g.setAttribute('transform',`translate(${p.xy[0]} ${p.xy[1]}) scale(${k})`);p.g.innerHTML=p.h[l]}
+ const zi=p=>p.id?(p.force?5:4-p.l*1.5):p.w?3:9,G=$('#mp');PINS.map((p,i)=>[zi(p),-i,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(x=>G.append(x[2].g))}
 const useI=(ty,x,y,s,c)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8"><use href="#i-${ty}"/></svg>`;
-function pinH(r,q,o){const c=o.done?'#8b8778':o.dn?'#6d7274':noq(r)?'#6d7274':COL[lvl(r,q)],bg=o.next?'#a4502f':'#1b1f21',ww=o.done||!noq(r)||o.dn?(String(q).length>2?28:23):0,W=17+22+ww,x=-W/2,tx=o.done?'✓':o.dn?'×':q;
- const tag=`<rect x="-15" y="-34" width="30" height="40" fill="transparent"/><path d="M-4 -5h8l-4 5z" fill="${bg}"/><rect x="${x-1}" y="-26" width="${W+2}" height="22" fill="#1b1f21"/><rect x="${x}" y="-25" width="17" height="20" fill="#ece7dc"/><text x="${x+8.5}" y="-11" font-size="12" font-weight="600" fill="#1b1f21">${SYM[r.p]}</text><rect x="${x+17}" y="-25" width="22" height="20" fill="${bg}"/>${useI(r.ty,x+20,-23,16,'#f3efe6')}${ww?`<rect x="${x+39}" y="-25" width="${ww}" height="20" fill="${c}"/><text x="${x+39+ww/2}" y="-10.500" font-size="14" font-weight="500" fill="#fff">${tx}</text>`:''}`;
- const sm=`<path d="M-3 -4h6l-3 4z" fill="#1b1f21"/><rect x="-10" y="-24" width="20" height="20" fill="#1b1f21"/>${useI(r.ty,-7,-22.500,14,'#f3efe6')}<rect x="-10" y="-7" width="20" height="3" fill="${c}"/>`;
- return{h:[tag,sm,`<rect x="-4" y="-4" width="8" height="8" fill="${c}" stroke="#f3efe6" stroke-width="1.2"/>`],w:W+2}}
+function pinH(r,q,o){const c=o.done?'#77746a':o.dn?'#6d7274':noq(r)?'#6d7274':COL[lvl(r,q)],bg=o.next?'#a4502f':'#1b1f21',tx=o.done?'✓':o.dn?'×':q,ww=o.done||!noq(r)||o.dn?(String(tx).length>2?24:String(tx).length>1?19:15):0;
+ const tag=`<rect x="-20" y="-42" width="40" height="46" fill="transparent"/><path d="M-5 -6h10l-5 6z" fill="${bg}"/><rect x="-14" y="-33" width="28" height="28" fill="${bg}" stroke="#fbfaf7" stroke-width="1.2"/>${useI(r.ty,-10,-28,20,'#f7f4ec')}<rect x="-20" y="-40" width="14" height="14" fill="#fbfaf7" stroke="#1b1f21"/><text x="-13" y="-29.300" font-size="10.500" font-weight="600" fill="#1b1f21">${SYM[r.p]}</text>${ww?`<rect x="${20-ww}" y="-40" width="${ww}" height="14" fill="${c}" stroke="#fbfaf7"/><text x="${20-ww/2}" y="-29" font-size="11.500" font-weight="600" fill="#fff">${tx}</text>`:''}`;
+ const sm=`<path d="M-3 -4h6l-3 4z" fill="#1b1f21"/><rect x="-10" y="-24" width="20" height="20" fill="#1b1f21" stroke="#fbfaf7"/>${useI(r.ty,-7,-22.500,14,'#f3efe6')}<rect x="-10" y="-7" width="20" height="3" fill="${c}"/>`;
+ return{h:[tag,sm,`<rect x="-4" y="-4" width="8" height="8" fill="${c}" stroke="#fbfaf7" stroke-width="1.2"/>`],w:42}}
 function renderMap(){if(MK!==K()){statics();MK=K();VB=null}const c=compute(),t=now(),k=K(),ids=c.out.filter(o=>o.r);let pos=curPos(),h='';ids.forEach((o,i)=>{if(!o.r.xy)return;h=`<path class="rt${i?'':' n'}" fill="none" d="${D(walk(k,pos,o.r.xy).l)}"/>`+h;pos=o.r.xy});$('#mr').innerHTML=h;
  renderNext(c);const pl=new Set(plan()),nx=ids[0]?.r;let rs=R().filter(r=>r.xy&&(!S.hideNo||r.p>1||pl.has(r.id)));
  const ord=new Map(ids.map((o,i)=>[o.r,i]));const rank=r=>r===nx?-1:ord.has(r)?ord.get(r):50+(5-r.p)*20;rs.sort((a,b)=>rank(a)-rank(b));
@@ -338,7 +339,7 @@ function renderMap(){if(MK!==K()){statics();MK=K();VB=null}const c=compute(),t=n
  addEventListener('pointermove',e=>{if(!pt.has(e.pointerId)||!st)return;pt.set(e.pointerId,[e.clientX,e.clientY]);const b=m.getBoundingClientRect();if(pt.size===1){const s=st.p.get(e.pointerId),dx=e.clientX-s[0],dy=e.clientY-s[1];mv=Math.max(mv,Math.hypot(dx,dy));if(mv<6)return;VB=[st.v[0]-dx/b.width*st.v[2],st.v[1]-dy/b.height*st.v[3],st.v[2],st.v[3]];view()}
   else if(pt.size===2){const[a,c]=[...pt.values()],[p,q]=[...st.p.values()];mv=99;const cx=(a[0]+c[0])/2,cy=(a[1]+c[1])/2,ox=(p[0]+q[0])/2,oy=(p[1]+q[1])/2;const v=[st.v[0]-(cx-ox)/b.width*st.v[2],st.v[1]-(cy-oy)/b.height*st.v[3],st.v[2],st.v[3]];zoom(Math.hypot(a[0]-c[0],a[1]-c[1])/Math.max(1,Math.hypot(p[0]-q[0],p[1]-q[1])),cx,cy,v)}});
  const up=e=>{if(pt.delete(e.pointerId))st=pt.size?{v:VB.slice(),p:new Map(pt)}:null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
- m.addEventListener('click',e=>{if(mv>=8)return;const z=m.clientWidth/VB[2],[x,y]=px(e.clientX,e.clientY);let b=null,d=26;for(const p of PINS){if(!p.id)continue;const dx=Math.max(0,Math.abs(x-p.xy[0])*z-(p.l===0?p.w/2-6:4)),dy=Math.abs((y-p.xy[1])*z+(p.l===2?0:15)),q=Math.hypot(dx,dy);if(q<d){d=q;b=p}}if(b)openRide(b.id)});
+ m.addEventListener('click',e=>{if(mv>=8)return;const z=m.clientWidth/VB[2],[x,y]=px(e.clientX,e.clientY);let b=null,d=26;for(const p of PINS){if(!p.id)continue;const dx=Math.max(0,Math.abs(x-p.xy[0])*z-(p.l===0?16:4)),dy=Math.abs((y-p.xy[1])*z+(p.l===2?0:p.l?15:22)),q=Math.hypot(dx,dy)+(p.l?p.l*5:0);if(q<d){d=q;b=p}}if(b)openRide(b.id)});
  m.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY,VB)},{passive:false});
  $('#fit').onclick=()=>{fit();view(true)};$('#only').onclick=()=>{S.only=!S.only;save();renderMap()};addEventListener('resize',()=>{if($('#vMap').classList.contains('on')){fit();view(true)}})}
 const near=p=>P().food.map(f=>[f[0],walk(K(),p,[f[1],f[2]]).m]).sort((a,b)=>a[1]-b[1]).filter((f,i,a)=>a.findIndex(z=>z[0]===f[0])===i).slice(0,2).map(f=>`${esc(f[0])} (${Math.max(1,Math.round(f[1]))} min)`).join(', ');
