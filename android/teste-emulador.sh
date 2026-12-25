@@ -5,11 +5,14 @@ cd "$(dirname "$0")"; T=out/teste; mkdir -p $T
 keytool -genkeypair -keystore /tmp/d.jks -storepass teste123 -alias d -keyalg RSA -keysize 2048 -validity 30 -dname CN=teste
 java -jar out/apksigner.jar sign --ks /tmp/d.jks --ks-pass pass:teste123 --out /tmp/t.apk out/alemanparks-unsigned.apk
 export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH
+export ANDROID_AVD_HOME=$HOME/.android/avd ANDROID_SDK_ROOT=$ANDROID_HOME; mkdir -p "$ANDROID_AVD_HOME"
 IMG="system-images;android-34;google_apis;x86_64"
 yes | sdkmanager --install "$IMG" emulator platform-tools >/dev/null
 echo no | avdmanager create avd -n t -k "$IMG" -d pixel_5
-emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >/tmp/emu.log 2>&1 &
-timeout 300 adb wait-for-device; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
+emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$PWD/$T/emu.log" 2>&1 &
+adb start-server >/dev/null 2>&1 </dev/null
+timeout 120 adb wait-for-device || { ls -R "$ANDROID_AVD_HOME" | head; tail -20 $T/emu.log; adb kill-server; exit 1; }
+ for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
 adb install /tmp/t.apk
 P=br.alemanparks.app; tela(){ adb exec-out screencap -p > $T/$1.png; }
 adb logcat -c
@@ -29,3 +32,4 @@ adb shell am start -W -n $P/.MainActivity; sleep 15; tela 6-reaberto-sem-interne
 adb logcat -d | grep -iE "alemanparks|chromium|AndroidRuntime" | tail -80 > $T/log.txt
 adb shell dumpsys package com.google.android.webview | grep versionName | head -2 >> $T/log.txt
 adb emu kill || true
+adb kill-server || true
