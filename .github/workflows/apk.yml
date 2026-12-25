@@ -1,0 +1,29 @@
+name: APK
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: android/build.sh
+      - name: Celular virtual
+        continue-on-error: true
+        timeout-minutes: 18
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sleep 60
+          android/teste-emulador.sh 2>&1 | tee /tmp/teste.log
+      - name: Guardar no ramo apk-build (sem assinatura)
+        if: always()
+        run: |
+          mkdir -p /tmp/o; cp -r android/out/*.apk android/out/apksigner.jar android/out/teste /tmp/teste.log /tmp/o/ || true
+          rm -f /tmp/o/base.apk; cd /tmp/o; git init -q -b apk-build; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "APK de ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk-build

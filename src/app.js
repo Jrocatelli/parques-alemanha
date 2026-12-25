@@ -23,6 +23,7 @@ function load(o){if(o.v===2)return{...fresh(),...o};
  n.log=o.log||{};if(o.clock?.sim)for(const k in mv)if(o.clock.sim[k])n.sim[mv[k]]=o.clock.sim[k];n.visit=mv[o.park]||'pl';return n}
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=load(o)}catch(e){}
 /* segunda cópia no aparelho (IndexedDB); ao abrir vale a mais recente */
+function newDay(){for(const v in VIS)if(VIS[v].d===today()&&S.run?.[v]!==today()){const vs=v==='ep2'&&S.run?.ep1!==VIS.ep1.d?['ep1','ep2']:[v];for(const x of vs){for(const y in S.ts)if(y.startsWith(x+'|'))for(const f of['done','live','nb','why'])delete S.ts[y][f];for(const m of['pos','last','cur','sim'])delete S[m][x];if(S.lunch[x])delete S.lunch[x].done}S.run={...S.run,[v]:today()}}}
 const BOOT=S.at||0;const DBP=new Promise(ok=>{try{const q=indexedDB.open('alemanparks',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>ok(q.result);q.onerror=q.onblocked=()=>ok(null)}catch(e){ok(null)}});
 let DBR=null;DBP.then(d=>DBR=d);
 const idb=(m,v)=>{try{return DBR.transaction('s',m).objectStore('s')}catch(e){return null}};
@@ -35,8 +36,12 @@ const today=()=>DF.format(new Date()),berlin=d=>{const[h,m]=TF.format(d).split('
 for(const v in VIS)if(VIS[v].d===today())S.visit=v;
 
 const V=()=>S.visit,K=(v=V())=>VIS[v].k,P=(v=V())=>DATA[K(v)],R=(v=V())=>P(v).rides;
-const isReal=()=>S.mode==='real'||(VIS[V()].d===today()&&S.mode!=='sim'+today());
-const hours=(v=V())=>S.hours[K(v)]||S.sched[v]||P(v).hours;
+/* horário de funcionamento de hoje: fora das datas da viagem, o app entra ao vivo sozinho enquanto o parque está aberto */
+const tod=(k=K())=>S.tod?.[k]?.day===today()?S.tod[k]:null;
+const openNow=()=>{const h=tod()?.h;if(!h)return false;const m=berlin(new Date());return m>=h[0]&&m<h[1]};
+const isVisit=()=>VIS[V()].d===today();
+const isReal=()=>S.mode!=='sim'+today()&&(S.mode==='real'+today()||isVisit()||openNow());
+const hours=(v=V())=>v===V()&&!isVisit()&&isReal()&&tod()?.h||S.hours[K(v)]||S.sched[v]||P(v).hours;
 const oM=(v=V())=>hours(v)[0],cM=(v=V())=>hours(v)[1];
 const now=()=>isReal()?berlin(new Date()):(S.sim[V()]??oM());
 const T=(id,v=V())=>S.ts[v+'|'+id]||{},TW=(id,v=V())=>S.ts[v+'|'+id]||(S.ts[v+'|'+id]={});
@@ -83,7 +88,11 @@ async function pull(k=K()){try{const j=await(await fetch('https://api.themeparks
   const r=rs.find(r=>nz(r.n)===x||(r.q&&nz(r.q)===x))||rs.find(r=>{const m=nz(r.n);return m.length>6&&x.length>6&&(m.startsWith(x+' ')||x.startsWith(m+' '))});if(!r||out[r.id])continue;
   out[r.id]={w:typeof w==='number'?w:null,s:String(e.status||''),at,sh:(e.showtimes||[]).filter(z=>z.startTime).map(z=>berlin(new Date(z.startTime)))}}
  LV[k]={r:out,at,day:today(),last,n,op};S.lv={...S.lv,[k]:LV[k]};NET=true;const h=DATA[k].hours;if(op&&at>=h[0]-60&&at<=h[1]+240)for(const id in out)if(out[id].w!=null&&out[id].s==='OPERATING')logW(id,at,out[id].w,'a');save()}catch(e){NET=false}}
-async function sched(){for(const v in VIS){try{const[y,m]=VIS[v].d.split('-');const j=await(await fetch(`https://api.themeparks.wiki/v1/entity/${TP[K(v)]}/schedule/${y}/${m}`)).json();const x=(j.schedule||[]).find(z=>z.date===VIS[v].d&&z.type==='OPERATING');if(x)S.sched[v]=[berlin(new Date(x.openingTime)),berlin(new Date(x.closingTime))]}catch(e){}}save()}
+const getS=async(k,y,m)=>(await(await fetch(`https://api.themeparks.wiki/v1/entity/${TP[k]}/schedule/${y}/${String(m).padStart(2,'0')}`)).json()).schedule||[];
+const oph=z=>[berlin(new Date(z.openingTime)),berlin(new Date(z.closingTime))];
+async function todayS(k){if(tod(k)&&!tod(k).err)return;try{const[y,m]=today().split('-').map(Number),f=a=>a.filter(z=>z.type==='OPERATING'&&z.date>=today()).sort((a,b)=>a.date<b.date?-1:1);let a=f(await getS(k,y,m));if(!a.some(z=>z.date>today()))a=a.concat(f(await getS(k,m>11?y+1:y,m>11?1:m+1)));const h=a.find(z=>z.date===today()),n=a.find(z=>z.date>today());S.tod={...S.tod,[k]:{day:today(),h:h?oph(h):null,nx:n?[n.date,oph(n)[0]]:null}};save()}catch(e){}}
+async function sched(){for(const v in VIS){try{const[y,m]=VIS[v].d.split('-');const x=(await getS(K(v),y,+m)).find(z=>z.date===VIS[v].d&&z.type==='OPERATING');if(x)S.sched[v]=oph(x)}catch(e){}}save()}
+const todT=(k=K())=>{const t=tod(k);return!t?'':t.h?`hoje ${fmt(t.h[0])} às ${fmt(t.h[1])}`:t.nx?`fechado hoje, reabre ${dl(t.nx[0])}, ${fmt(t.nx[1])}`:'fechado hoje'};
 const lvr=r=>LV[r.k]?.r[r.id]||null;
 const liveNow=r=>{const x=lvr(r);return isReal()&&x&&now()-x.at<45?x:null};
 const seen=r=>{let L=T(r.id).live;const x=liveNow(r);if(x&&x.w!=null&&x.s==='OPERATING'&&(!L||L[1]<=x.at))L=[x.w,x.at];return L};
@@ -187,7 +196,7 @@ function renderMap(){if(MK!==K()){statics();MK=K();VB=null}const c=compute(),t=n
  const e=mk(P().ent,'gate');e.force=1;e.min=0;e.w=74;e.h=[`<path d="M-4 -5h8l-4 5z" fill="#ece7dc"/><rect x="-37" y="-25" width="74" height="20" fill="#ece7dc" stroke="#1b1f21"/><text y="-11" font-size="12" font-weight="600" letter-spacing=".8" fill="#1b1f21">ENTRADA</text>`];PINS.splice(1,0,e);F.append(e.g);
  const me=mk(curPos(),'me');me.force=1;me.w=0;me.min=0;me.h=['<rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#2f6fae" stroke="#fff" stroke-width="2"/>'];PINS.push(me);F.append(me.g);
  $('#mp').replaceChildren(F);if(!VB)fit();view(true);
- $('#where').innerHTML=`<b>${esc(P().name)}</b><span>${VIS[V()].n?VIS[V()].n+', ':''}${dl(VIS[V()].d)}</span>`;$('#clk').innerHTML=`<b>${fmt(t)}</b><span>${isReal()?(NET&&LV[k]?'ao vivo':'agora'):'ensaio'}</span>`;$('#only').setAttribute('aria-pressed',S.only)}
+ $('#where').innerHTML=`<b>${esc(P().name)}</b><span>${isReal()&&!isVisit()?'hoje':(VIS[V()].n?VIS[V()].n+', ':'')+dl(VIS[V()].d)}</span>`;$('#clk').innerHTML=`<b>${fmt(t)}</b><span>${isReal()?(NET&&LV[k]?'ao vivo':'agora'):'ensaio'}</span>`;$('#only').setAttribute('aria-pressed',S.only)}
 {const m=$('#map'),pt=new Map();let st=null,mv=0,raf=0;const px=(x,y)=>{const b=m.getBoundingClientRect();return[VB[0]+(x-b.left)/b.width*VB[2],VB[1]+(y-b.top)/b.height*VB[3]]};
  const zoom=(f,x,y,v)=>{const b=m.getBoundingClientRect(),w=Math.max(70,Math.min(b.width/ZF*2,v[2]/f)),k=w/v[2],ax=v[0]+(x-b.left)/b.width*v[2],ay=v[1]+(y-b.top)/b.height*v[3];VB=[ax-(ax-v[0])*k,ay-(ay-v[1])*k,w,v[3]*k];cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>view(true))};
  m.addEventListener('pointerdown',e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)mv=0;st={v:VB.slice(),p:new Map(pt)}});
@@ -206,7 +215,7 @@ function renderNext(c){const o=c.out[0];let h;
 
 /* ---------- roteiro ---------- */
 function renderPlan(){const c=compute(),v=V(),t=now(),ids=c.out.filter(o=>o.r),dn=plan().filter(id=>doneAny(id)===v),ot=other(v),L=lunch(),ex=(S.ex[K()]||[]).filter(id=>RB[id]);const fits=ids.filter(o=>!o.late);
- let h=`<div class="hd"><div><h2>${esc(P().name)}</h2><span class="note">${WL[dt(VIS[v].d).getDay()]}, ${dl(VIS[v].d).slice(4)}, ${fmt(oM())} às ${fmt(cM())}</span></div><button class="b" data-a="clock">${fmt(t)}</button></div>`;
+ let h=`<div class="hd"><div><h2>${esc(P().name)}</h2><span class="note">${isReal()&&!isVisit()?'Hoje':WL[dt(VIS[v].d).getDay()]+', '+dl(VIS[v].d).slice(4)}, ${fmt(oM())} às ${fmt(cM())}</span></div><button class="b" data-a="clock">${fmt(t)}</button></div>`;
  if(ot)h+=`<div class="seg">${['ep1','ep2'].map(x=>`<button data-k="${x}" aria-pressed="${x===v}">${VIS[x].n}, ${dl(VIS[x].d)}</button>`).join('')}</div>`;
  h+=`<div class="k"><div><b>${ids.length?fmt(c.out.filter(o=>!o.late).at(-1)?.end??c.end):'–'}</b><small>termina</small></div><div><b>${fits.reduce((a,o)=>a+o.q,0)}′</b><small>em filas</small></div><div><b>${Math.round(fits.reduce((a,o)=>a+o.w,0))}′</b><small>andando</small></div><div><b>${fits.length+dn.length}</b><small>atrações</small></div></div>`;
  if(SUG)h+=`<div class="sg"><div>Há uma ordem melhor${SUG.end>1?`: termina ${SUG.end} min antes`:SUG.q>1?`: ${SUG.q} min a menos em filas`:''}.</div><div class="note">Começa por ${SUG.o.slice(0,3).map(r=>esc(nm(r))).join(', ')}.</div><div class="row" style="margin-bottom:0"><button class="b p" data-a="apply">Aplicar</button></div></div>`;
@@ -284,7 +293,7 @@ function renderData(){NA=()=>{const s=$('#vData').scrollTop;renderData();$('#vDa
 /* ---------- barra lateral e ajustes ---------- */
 function drawer(){$('#dr').innerHTML=`<p class="cap">Parques da viagem</p>`+Object.entries(VIS).map(([v,x])=>`<button class="pk" data-k="${v}" aria-pressed="${v===V()}"><b>${esc(DATA[x.k].name)}${x.n?', '+x.n.toLowerCase():''}</b><small>${WL[dt(x.d).getDay()]}, ${dl(x.d).slice(4)}</small></button>`).join('')+`<button class="pk" data-a="cfg"><b>Ajustes</b><small>Hora, pausas, ao vivo, seus dados</small></button>`;$('#dr').classList.add('on');$('#sc').classList.add('on');$('#menu').setAttribute('aria-expanded','true');OT=Date.now()}
 const ago=l=>{if(!l)return'';const m=Math.round((Date.now()-new Date(l))/6e4);return m<60?`há ${m} min`:m<2880?`há ${Math.round(m/60)} h`:`em ${new Date(l).toLocaleDateString('pt-BR')}`};
-function clockH(){const t=Math.max(oM(),Math.min(cM(),now()));return`<div class="seg"><button data-a="real" aria-pressed="${isReal()}">Hora real</button><button data-a="simu" aria-pressed="${!isReal()}">Ensaio</button></div>${isReal()?`<p style="font-size:40px;font-weight:300;margin:10px 0 0">${fmt(now())}</p><p class="note">Horário da Alemanha. Usa as filas ao vivo.</p>`:`<p style="font-size:40px;font-weight:300;margin:10px 0 0" id="ct">${fmt(t)}</p><input type="range" id="cr2" min="${oM()}" max="${cM()}" step="5" value="${t}" aria-label="Hora do ensaio"><p class="note">Simule o dia em casa. No dia da visita o app muda sozinho para a hora real.</p>`}`}
+function clockH(){const t=Math.max(oM(),Math.min(cM(),now()));return`<div class="seg"><button data-a="real" aria-pressed="${isReal()}">Hora real</button><button data-a="simu" aria-pressed="${!isReal()}">Ensaio</button></div>${isReal()?`<p style="font-size:40px;font-weight:300;margin:10px 0 0">${fmt(now())}</p><p class="note">Horário da Alemanha, com as filas ao vivo.${isVisit()?'':' '+esc(P().name)+': '+(todT()||'horário de hoje indisponível')+'.'}</p>`:`<p style="font-size:40px;font-weight:300;margin:10px 0 0" id="ct">${fmt(t)}</p><input type="range" id="cr2" min="${oM()}" max="${cM()}" step="5" value="${t}" aria-label="Hora do ensaio"><p class="note">${todT()?esc(P().name)+': '+todT()+'. ':''}Com o parque aberto, e nos dias da visita, o app muda sozinho para a hora real.</p>`}`}
 function wireClock(){const e=$('#cr2');if(e)e.oninput=()=>{S.sim[V()]=+e.value;$('#ct').textContent=fmt(+e.value);save();render()}}
 function sheet(h){OPEN=null;$('#dr').classList.remove('on');$('#sh').innerHTML=h;$('#sh').scrollTop=0;OT=Date.now();show();wireClock()}
 let SF=null;
@@ -292,7 +301,7 @@ function clockS(){SF=clockS;sheet(hd('Hora do parque')+clockH())}
 function lunchS(){SF=lunchS;const L=lunch();sheet(hd('Almoço')+`<div class="f"><label for="la">Por volta das</label><input id="la" type="time" step="900" value="${fmt(L.at)}"></div><div class="f"><label for="ld">Duração</label><select id="ld">${[30,45,60,75,90].map(m=>`<option value="${m}" ${m===L.dur?'selected':''}>${m} min</option>`).join('')}</select></div>`);$('#la').onchange=e=>{const[h,m]=e.target.value.split(':').map(Number);if(!isNaN(h)){S.lunch[V()]={...L,at:h*60+m,dur:lunch().dur};save();render()}};$('#ld').onchange=e=>{S.lunch[V()]={...lunch(),dur:+e.target.value};save();render()}}
 function cfgS(){SF=cfgS;const H=hours(),tm=m=>fmt(m);sheet(hd('Ajustes')+`<h3 style="margin-top:6px">Hora</h3>${clockH()}<h3>Ritmo do dia</h3><div class="f"><label for="gp">Intervalo entre atrações</label><select id="gp">${[0,5,10,15,20].map(m=>`<option value="${m}" ${m===S.gap?'selected':''}>${m} min</option>`).join('')}</select></div><div class="f"><span>Almoço, ${fmt(lunch().at)}, ${lunch().dur} min</span><button class="b" data-a="lunch">Mudar</button></div><div class="f"><label for="au">Reordenar sozinho quando algo mudar</label><input type="checkbox" id="au" ${S.auto?'checked':''}></div><div class="f"><label for="no">Mostrar “não ir” no mapa</label><input type="checkbox" id="no" ${S.hideNo?'':'checked'}></div>
  <h3>Horário do ${esc(P().name)}</h3><div class="f"><span>${S.hours[K()]?'Definido por você':S.sched[V()]||K()==='ep'?'Publicado para a sua data':'Baseado em 2026, o de 2027 ainda não saiu'}</span><span style="display:flex;gap:6px"><input type="time" id="ho" value="${tm(H[0])}" aria-label="Abre"><input type="time" id="hc" value="${tm(H[1])}" aria-label="Fecha"></span></div>
- <h3>Filas ao vivo</h3>${Object.keys(TP).map(k=>{const l=LV[k];return`<div class="f"><span>${esc(DATA[k].name)}</span><span class="note" style="text-align:right">${l?(l.op?`${l.n} filas, dado de ${ago(l.last)}`:`fechado agora, último dado ${ago(l.last)}`):NET===false?'sem acesso daqui':'sem leitura ainda'}</span></div>`}).join('')}<div class="row"><button class="b" data-a="test">Testar agora</button></div>${NET===false?'<p class="note">Dentro do Claude a página não pode buscar as filas. No endereço do GitHub elas entram sozinhas.</p>':''}
+ <h3>Filas ao vivo</h3>${Object.keys(TP).map(k=>{const l=LV[k];return`<div class="f"><span>${esc(DATA[k].name)}</span><span class="note" style="text-align:right">${l?(todT(k)?todT(k)+(tod(k).h?`<br>${l.n} filas, dado de ${ago(l.last)}`:''):`último dado ${ago(l.last)}`):NET===false?'sem acesso daqui':'sem leitura ainda'}</span></div>`}).join('')}<div class="row"><button class="b" data-a="test">Testar agora</button></div>${NET===false?'<p class="note">Dentro do Claude a página não pode buscar as filas. No endereço do GitHub elas entram sozinhas.</p>':''}
  <h3>Seus dados</h3><p class="note">Tudo fica salvo neste aparelho a cada toque.</p><div class="row"><button class="b" data-a="bk">Copiar backup</button><button class="b" data-a="rs">Restaurar</button><button class="b" data-a="rz">Apagar…</button></div><div id="zz"></div><p class="note" style="margin-top:20px">Mapa e trilhos: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Prioridades: planilha Alemanha.</p>`);
  $('#gp').onchange=e=>{S.gap=+e.target.value;save();render()};$('#au').onchange=e=>{S.auto=e.target.checked;save();render()};$('#no').onchange=e=>{S.hideNo=!e.target.checked;save();render()};const hf=()=>{const p=s=>{const[h,m]=$(s).value.split(':').map(Number);return h*60+m},a=p('#ho'),b=p('#hc');if(b>a){S.hours[K()]=[a,b];save();render()}};$('#ho').onchange=$('#hc').onchange=hf}
 
@@ -322,9 +331,9 @@ function act(a,id,el){const t=now(),v=V(),r=id&&RB[id],k=K();
   ldone(){const u=snapS();const c=compute().out.find(o=>o.lunch);if(!isReal()&&c)S.sim[v]=Math.min(cM(),Math.round(c.end));S.lunch[v]={...lunch(),done:now()};S.last[v]=null;save();toast('Almoço feito, horários recalculados',u)},
   lskip(){const u=snapS();S.lunch[v]={...lunch(),off:true};save();toast('Almoço fora do roteiro',u)},lon(){S.lunch[v]={at:lunch().at,dur:lunch().dur};save()},
   base(){S.base[k]={...nav()};save();toast('Base do roteiro atualizada')},
-  real(){S.mode='real';save();SF?.();refresh()},simu(){S.mode='sim'+today();save();SF?.()},
-  async test(){toast('Consultando os três parques…');await Promise.all(Object.keys(TP).map(x=>pull(x)));cfgS();render();toast(NET?'Conexão ao vivo funcionando':'Sem acesso ao vivo daqui')},
-  bk(){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast('Backup copiado, cole numa nota'),()=>toast('Não foi possível copiar'))},
+  real(){S.mode='real'+today();save();SF?.();refresh()},simu(){S.mode='sim'+today();save();SF?.()},
+  async test(){toast('Consultando os três parques…');await Promise.all(Object.keys(TP).flatMap(x=>[pull(x),todayS(x)]));cfgS();render();toast(NET?'Conexão ao vivo funcionando':'Sem acesso ao vivo daqui')},
+  bk(){const j=JSON.stringify(S),ok=()=>toast('Backup copiado, cole numa nota'),alt=()=>{const t=document.createElement('textarea');t.value=j;document.body.append(t);t.select();const r=document.execCommand('copy');t.remove();r?ok():toast('Não foi possível copiar')};navigator.clipboard?navigator.clipboard.writeText(j).then(ok,alt):alt()},
   rs(){$('#zz').innerHTML='<textarea id="rt" rows="4" aria-label="Backup" placeholder="Cole o backup"></textarea><button class="b p" data-a="rg">Restaurar</button>'},
   rg(){try{const o=JSON.parse($('#rt').value);if(!o.plan)throw 0;S=load(o);save();closeAll();toast('Dados restaurados')}catch(e){toast('Este texto não é um backup válido')}},
   rz(){$('#zz').innerHTML=`<p>Apagar não tem volta.</p><div class="row"><button class="b" data-a="z1">Só ${esc(P().name)}</button><button class="b" data-a="z2">Tudo</button></div>`},
@@ -339,11 +348,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-o
  if(d.fx){TW(OPEN).fix=+d.fx;if(!plan().includes(OPEN))S.plan[V()].push(OPEN);save();toast('Sessão das '+fmt(+d.fx)+' no roteiro');render()}});
 $('#menu').onclick=$('#where').onclick=drawer;$('#clk').onclick=clockS;$('#q').oninput=renderList;$('#sc').onclick=()=>{if(Date.now()-OT>450)closeAll()};addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 function render(){document.documentElement.dataset.park=K();const v=$('.v.on').id;if(v==='vMap')renderMap();if(v==='vPlan')renderPlan();if(v==='vList')renderList();if(v==='vData')renderData();if(OPEN){const s=$('#sh').scrollTop;renderRide();$('#sh').scrollTop=s}}
-async function refresh(){await pull();render()}
+async function refresh(){newDay();await Promise.all([pull(),todayS(K())]);render()}
 render();document.fonts?.ready.then(()=>{if($('#vMap').classList.contains('on')&&VB){fit();view(true)}});
-(async()=>{const got=await recover();READY=true;if(got)render();save();await refresh();if(NET){for(const k in TP)if(k!==K())await pull(k);await sched();render()}})();
+(async()=>{const got=await recover();READY=true;newDay();render();save();await refresh();if(NET){for(const k in TP)if(k!==K())await Promise.all([pull(k),todayS(k)]);await sched();render()}})();
 setInterval(()=>{if(document.visibilityState==='visible')refresh()},300000);setInterval(()=>{if(isReal()&&document.visibilityState==='visible'&&!$('.dr'))render()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(READY)save()}else refresh()});
 if(location.hostname.endsWith('github.io')&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__T={get S(){return S},sim,ctx,pend,plan,compute,act,RB,VIS,opens,pred,hist,stat,nav,render,load,LV,pull,PINS:()=>PINS,doneAny,fmt,nm};
+/* botão voltar do Android: fecha painel, depois volta ao mapa, depois sai */
+window.__back=()=>{if($('#sh').classList.contains('on')||$('#dr').classList.contains('on')){closeAll();return true}if(!$('#vMap').classList.contains('on')){$('nav [data-v=vMap]').click();return true}return false};
+window.__T={tod,todT,isReal,hours,get S(){return S},sim,ctx,pend,plan,compute,act,RB,VIS,opens,pred,hist,stat,nav,render,load,LV,pull,PINS:()=>PINS,doneAny,fmt,nm};
 }

@@ -6,7 +6,7 @@ No ar em https://jrocatelli.github.io/parques-alemanha/ (GitHub Pages, branch `m
 ## Como mexer
 - Editar `src/app.js` (lógica) e `src/index.template.html` (estrutura, CSS, ícones). **Nunca editar `index.html` à mão**: ele é gerado.
 - Montar: `python3 src/build.py` (só biblioteca padrão). Gera `index.html` e `dist/artifact.html`.
-- Testar: `python3 tests/test_fluxo.py`, `test_persistencia_e_relogio.py`, `test_mapa.py` (Playwright + `/usr/bin/google-chrome`; ajustar o caminho se preciso). Imprimem o resultado; conferir `ERR []` e olhar as telas em `shots/`.
+- Testar: `python3 tests/test_fluxo.py`, `test_persistencia_e_relogio.py`, `test_mapa.py`, `test_ao_vivo.py` (Playwright + `/usr/bin/google-chrome`; ajustar o caminho se preciso). Imprimem o resultado; conferir `ERR []` e olhar as telas em `shots/`.
 - Sem dependências nem framework: HTML, CSS e JS puros em um arquivo.
 
 ## Dados (`data/`)
@@ -34,7 +34,12 @@ Minimalista, elegante, discreto: cantos retos, linhas finas, fonte Jost, fundo e
 - `sim()` simula o dia (caminhada, intervalo, abertura, fila, passeio, almoço); `optim()` procura a melhor ordem; `twoDays()` divide o Europa-Park.
 - Estado em `localStorage` (`parques-alemanha-v1`) com segunda cópia em IndexedDB; ao abrir vale a mais recente. Não mudar a chave sem migrar.
 - `sw.js`: página pela rede primeiro (4 s), senão a cópia salva. Trocar o nome do cache se mudar ícones ou manifesto.
-- No dia da visita usa a hora real da Alemanha; antes disso, modo ensaio.
+- Com o parque aberto hoje (`/schedule`), ou no dia da visita, usa a hora real da Alemanha e as filas ao vivo; fora disso, modo ensaio. No dia da visita, `newDay()` limpa as marcas de teste (feitas, posição) e mantém o roteiro.
+
+## APK Android (`android/`)
+- Janela em tela cheia que abre o endereço do GitHub Pages: mudanças no app chegam sozinhas, **sem gerar APK novo**. Só refazer se mudar algo em `android/` (somar 1 em `android/versao`).
+- Push em `android/**` monta e testa no GitHub Actions e guarda o APK **sem assinatura** no ramo `apk-build`. A assinatura é feita fora, com a chave `.keystore` que está só com a pessoa. Nunca pôr a chave no repositório (é público).
+- Sem internet na primeira abertura usa a cópia do `index.html` dentro do APK. Botão voltar chama `window.__back`.
 
 ## Pendências
 - Horários de 2027 do Phantasialand (estimado 9h–18h) e do Heide Park (estimado 10h–17h). O app os busca sozinho quando saírem.
