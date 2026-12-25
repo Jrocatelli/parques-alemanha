@@ -1,0 +1,160 @@
+++ dirname android/teste-emulador.sh
++ cd android
++ T=out/teste
++ mkdir -p out/teste
++ keytool -genkeypair -keystore /tmp/d.jks -storepass teste123 -alias d -keyalg RSA -keysize 2048 -validity 30 -dname CN=teste
+Generating 2048-bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 30 days
+	for: CN=teste
++ java -jar out/apksigner.jar sign --ks /tmp/d.jks --ks-pass pass:teste123 --out /tmp/t.apk out/alemanparks-unsigned.apk
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/home/runner/work/parques-alemanha/parques-alemanha/android/out/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
++ export PATH=/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export ANDROID_AVD_HOME=/home/runner/.android/avd ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ ANDROID_AVD_HOME=/home/runner/.android/avd
++ ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ mkdir -p /home/runner/.android/avd
++ IMG='system-images;android-34;google_apis;x86_64'
++ yes
++ sdkmanager --install 'system-images;android-34;google_apis;x86_64' emulator platform-tools
+yes: standard output: Broken pipe
++ echo no
++ avdmanager create avd -n t -k 'system-images;android-34;google_apis;x86_64' -d pixel_5
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
++ adb start-server
++ emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
++ timeout 120 adb wait-for-device
+++ seq 90
++ for i in $(seq 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 90)
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 90)
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ '[' 1 = 1 ']'
++ break
++ sleep 15
++ adb install /tmp/t.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 1528 ms
++ P=br.alemanparks.app
++ adb logcat -c
++ adb shell svc wifi disable
++ adb shell svc data disable
++ sleep 4
++ adb shell am start -W -n br.alemanparks.app/.MainActivity
+Starting: Intent { cmp=br.alemanparks.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: br.alemanparks.app/.MainActivity
+TotalTime: 1905
+WaitTime: 1915
+Complete
++ sleep 15
++ tela 1-sem-internet
++ adb exec-out screencap -p
++ adb shell am force-stop br.alemanparks.app
++ adb shell svc wifi enable
++ adb shell svc data enable
++ sleep 15
++ sleep 60
++ adb shell am start -W -n br.alemanparks.app/.MainActivity
+Starting: Intent { cmp=br.alemanparks.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: br.alemanparks.app/.MainActivity
+TotalTime: 1274
+WaitTime: 1278
+Complete
++ sleep 25
++ adb shell am start -W -n br.alemanparks.app/.MainActivity
+Starting: Intent { cmp=br.alemanparks.app/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: br.alemanparks.app/.MainActivity
+TotalTime: 0
+WaitTime: 7
+Complete
++ sleep 5
++ tela 2-online
++ adb exec-out screencap -p
++ read W H
+++ adb shell wm size
+++ tr -d '\r'
+++ sed 's/.*: //;s/x/ /'
++ adb shell input tap 540 2000
++ sleep 5
++ tela 3-roteiro-montado
++ adb exec-out screencap -p
++ adb shell input tap 64 175
++ sleep 3
++ tela 4-barra-lateral
++ adb exec-out screencap -p
++ adb shell input keyevent 4
++ sleep 2
++ tela 5-voltar
++ adb exec-out screencap -p
++ adb shell am force-stop br.alemanparks.app
++ adb shell svc wifi disable
++ adb shell svc data disable
++ sleep 4
++ adb shell am start -W -n br.alemanparks.app/.MainActivity
+Starting: Intent { cmp=br.alemanparks.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: br.alemanparks.app/.MainActivity
+TotalTime: 1010
+WaitTime: 1019
+Complete
++ sleep 15
++ tela 6-reaberto-sem-internet
++ adb exec-out screencap -p
++ adb logcat -d
++ grep -iE 'alemanparks|chromium|AndroidRuntime'
++ tail -80
++ adb shell dumpsys package com.google.android.webview
++ grep versionName
++ head -2
++ adb emu kill
+OK: killing emulator, bye bye
+OK
++ adb kill-server
