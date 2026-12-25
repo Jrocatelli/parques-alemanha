@@ -21,7 +21,8 @@ adb shell svc wifi disable; adb shell svc data disable; sleep 4
 adb shell am start -W -n $P/.MainActivity; sleep 15; tela 1-sem-internet
 adb shell am force-stop $P; adb shell svc wifi enable; adb shell svc data enable; sleep 15
 # 2) com internet
-adb shell am start -W -n $P/.MainActivity; sleep 25; tela 2-online
+sleep 60 # o celular virtual atualiza os serviços do Google e fecha apps abertos
+adb shell am start -W -n $P/.MainActivity; sleep 25; adb shell am start -W -n $P/.MainActivity; sleep 5; tela 2-online
 read W H < <(adb shell wm size | tr -d '\r' | sed 's/.*: //;s/x/ /')
 adb shell input tap $((W/2)) $((H*855/1000)); sleep 5; tela 3-roteiro-montado
 adb shell input tap $((W*6/100)) $((H*75/1000)); sleep 3; tela 4-barra-lateral
